@@ -1,10 +1,8 @@
-# Calculator-but-better-
-Man it takes too much time as a begginer
 from tkinter import *
 display=Tk()
 display.geometry('693x1390')
 display.title('                                               Calculator')
-more_visible = False
+new_buttons = False
 display.config(bg='lightgray')
 Window = Label(display,text="",font=('Arial Bold',20),anchor="w",width=100,bg= 'light cyan' )
 Window.place(x=100,y=300,width=500,height=100)
@@ -96,8 +94,8 @@ def squarroot():
     Answer = float(root)**0.5
     Window.config(text=str(Answer))
 def more_buttons():
-    global more_visible,btn_Power,btn_underroot,btn_factorial
-    if not more_visible:
+    global new_buttons,btn_Power,btn_underroot,btn_factorial
+    if not new_buttons:
         btn_Power = Button(display,text="^",padx=45,pady=28,command=lambda:
             sig("^"))
         btn_Power.place(x=40,y=980)
@@ -107,12 +105,12 @@ def more_buttons():
         btn_factorial = Button(display,text="!",padx=45,pady=28,command=lambda:
             factorial())
         btn_factorial.place(x=40,y=1220)
-        more_visible = True
+        new_buttons = True
     else:
         btn_Power.place_forget()
         btn_underroot.place_forget()
         btn_factorial.place_forget()
-        more_visible = False
+        new_buttons = False
 btn_backspace.place(x=420,y=1220)
 btn_more = Button(display,text="⎋",padx=40,pady=28,command=lambda:
     more_buttons())
